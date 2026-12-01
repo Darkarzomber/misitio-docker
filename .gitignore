@@ -1,0 +1,10 @@
+.env
+vendor/
+*.save
+*.swp
+*.bak
+*.log
+backups/
+db_data/
+*.pdf
+*.PDF

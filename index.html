@@ -1,0 +1,161 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Mi Landing Page</title>
+
+    <!-- Materialize CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1565c0;
+            --secondary: #26a69a;
+        }
+        body {
+            background: #f5f7fa;
+            color: #263238;
+        }
+        /* Hero */
+        .hero {
+            min-height: 430px;
+            display: flex;
+            align-items: center;
+            color: white;
+            background: linear-gradient(135deg, rgba(21, 101, 192, .95), rgba(38, 166, 154, .90));
+        }
+        .hero h1 { font-weight: 700; margin-bottom: 20px; }
+        .hero p { font-size: 1.25rem; max-width: 650px; margin: 0 auto 30px; }
+        
+        /* Tarjeta del formulario */
+        .form-card { margin-top: -70px; position: relative; z-index: 2; border-radius: 12px; }
+        .form-card .card-content { padding: 35px; }
+        .section-title { font-weight: 600; margin-bottom: 10px; }
+        .section-description { color: #78909c; margin-bottom: 30px; }
+
+        /* Footer */
+        footer { background: #263238; padding: 20px 0;}
+        footer p { margin: 0; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero { min-height: 500px; }
+            .hero h1 { font-size: 2.4rem; }
+            .form-card { margin-top: -50px; }
+            .form-card .card-content { padding: 25px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         HERO / LANDING
+    ========================== -->
+    <header class="hero">
+        <div class="container center-align">
+            <h1>Únete a nuestra comunidad</h1>
+            <p>
+                Regístrate de forma rápida y sencilla.
+                Tus datos se guardarán en nuestra base de datos segura.
+            </p>
+            <a href="#registro" class="btn-large waves-effect waves-light white blue-text text-darken-3">
+                Registrarme
+                <i class="material-icons right">arrow_downward</i>
+            </a>
+        </div>
+    </header>
+
+
+    <!-- =========================
+         FORMULARIO
+    ========================== -->
+    <main>
+        <section id="registro" style="margin-bottom: 80px;">
+            <div class="container">
+                <div class="card form-card z-depth-3">
+                    <div class="card-content">
+                        <h4 class="section-title center-align">
+                            <i class="material-icons blue-text">person_add</i>
+                            Datos de registro
+                        </h4>
+                        <p class="section-description center-align">
+                            Completa los siguientes datos para agregar un registro.
+                        </p>
+
+                        <!-- FORMULARIO CORREGIDO CON ACTION, METHOD Y NAMES -->
+                        <form id="registroForm" action="guardar.php" method="POST">
+                            
+                            <div class="row">
+                                <!-- Nombre -->
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix">person</i>
+                                    <input id="nombre" name="nombre_completo" type="text" required>
+                                    <label for="nombre">Nombre completo *</label>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix">email</i>
+                                    <input id="email" name="correo" type="email" required>
+                                    <label for="email">Correo electrónico *</label>
+                                </div>
+
+                                <!-- Teléfono -->
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix">phone</i>
+                                    <input id="telefono" name="telefono" type="tel" required>
+                                    <label for="telefono">Teléfono *</label>
+                                </div>
+
+                                <!-- Ciudad -->
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix">location_city</i>
+                                    <input id="ciudad" name="ciudad" type="text">
+                                    <label for="ciudad">Ciudad</label>
+                                </div>
+                            </div>
+
+                            <div class="center-align">
+                                <button id="btnGuardar" type="submit" class="btn waves-effect waves-light blue darken-2">
+                                    <i class="material-icons left">save</i>
+                                    Guardar registro
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer class="page-footer">
+        <div class="container">
+            <div class="center-align">
+                <p class="grey-text text-lighten-3">
+                    © 2026 Mi Landing Page · Conectado a MySQL
+                </p>
+                <br>
+                <!-- Enlace rápido para ver los registros directamente -->
+                <a href="vista.php" class="btn-small grey darken-3">Ir a Ver Registros y Enviar Correos (Punto 2)</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Materialize JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        // Inicializar los componentes de texto de Materialize
+        document.addEventListener("DOMContentLoaded", function() {
+            M.updateTextFields();
+        });
+    </script>
+</body>
+</html>

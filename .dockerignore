@@ -1,0 +1,6 @@
+.env
+.git
+vendor/
+*.save
+backups/
+*.PDF
